@@ -4,11 +4,8 @@ An [anywidget](https://anywidget.dev) for exploring the formulas, dependencies a
 values of [modelx](https://modelx.io) / [lifelib](https://lifelib.io) models. It works in
 marimo, JupyterLab, VS Code and any other anywidget-compatible notebook.
 
-> **Disclaimer:** This project is an independent work and is not affiliated with,
-> endorsed by, or maintained by the [modelx](https://modelx.io) or
-> [lifelib](https://lifelib.io) projects.
-
-> **Early stage:** This project is in a very early stage of development. Expect
+> [!CAUTION]
+> This project is in a very early stage of development. Expect
 > breaking changes between releases.
 
 It is intended mainly as a learning aid: a way to understand how a modelx model
@@ -38,3 +35,6 @@ from modelx_dependency_viewer import DependencyViewer
 viewer = DependencyViewer("path/to/saved/model", formula="net_cf")
 viewer
 ```
+
+> [!NOTE]
+> This project is an independent work and is not affiliated with, endorsed by, or maintained by the [modelx](https://modelx.io) or [lifelib](https://lifelib.io) projects.
