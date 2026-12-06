@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modelx-dependency-viewer"
+version = "0.1.0"
+description = "An anywidget for exploring the formulas, dependencies and values of modelx / lifelib models."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Kaustav Sen" }]
+keywords = ["modelx", "lifelib", "actuarial", "anywidget", "marimo", "jupyter"]
+classifiers = [
+    "Framework :: Jupyter :: JupyterLab",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "anywidget>=0.11.0",
+    "docutils>=0.20",
+    "modelx>=0.33.0",
+    "numpy",
+    "pandas>=2.0",
+    "traitlets",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/OWNER/modelx-dependency-viewer"
+Issues = "https://github.com/OWNER/modelx-dependency-viewer/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modelx_dependency_viewer"]
+# the built front end is committed, so installing needs no Node.js
+artifacts = ["src/modelx_dependency_viewer/static/*"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/modelx_dependency_viewer", "README.md", "LICENSE"]
+artifacts = ["src/modelx_dependency_viewer/static/*"]
+
+[tool.ruff]
+line-length = 100

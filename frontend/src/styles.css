@@ -1,0 +1,133 @@
+/* Tailwind without its page-wide reset: the widget must not restyle its host page. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(".");
+@import "tw-animate-css";
+
+/* Box colours: pastels that stay distinct under the common forms of colour blindness */
+@theme {
+  --color-time: #a9cdf2; /* blue */
+  --color-single: #f4a58a; /* coral */
+  --color-data: #f8eeaa; /* butter */
+  --color-navy: #023047;
+  --color-ocean: #126782; /* link text */
+}
+
+/* shadcn theme (light, slate) */
+.mx-root {
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: #023047;
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  color: var(--foreground);
+  font: 14px/1.45 var(--font-sans);
+  text-align: left;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  .mx-root *, .mx-root ::before, .mx-root ::after {
+    box-sizing: border-box; margin: 0; padding: 0; border: 0 solid var(--border);
+  }
+  .mx-root :is(button, input) {
+    font: inherit; letter-spacing: inherit; color: inherit; background: transparent; border-radius: 0;
+  }
+  .mx-root :is(h1, h2, h3, h4) { font-size: inherit; font-weight: inherit; }
+  .mx-root :is(ol, ul) { list-style: none; }
+  .mx-root svg { display: block; vertical-align: middle; }
+  .mx-root pre { font-family: var(--font-mono); }
+}
+
+@layer components {
+  .mx-canvas {
+    background: color-mix(in oklab, var(--muted) 55%, white) radial-gradient(var(--border) 1px, transparent 1px) 0 0 / 18px 18px;
+  }
+  .mx-svg { cursor: grab; touch-action: none; user-select: none; }
+  .mx-svg:active { cursor: grabbing; }
+  .mx-edge { fill: none; stroke: #b4bac4; stroke-width: 0.9; }
+  .mx-edge.loop { stroke-dasharray: 4 4; }
+  .mx-edge.hot { stroke: #7d8593; stroke-width: 1.3; }
+  .mx-head { fill: #9ca3af; }
+  .mx-heading { font: 600 11px var(--font-sans); fill: var(--muted-foreground); letter-spacing: 0.04em; text-transform: uppercase; }
+  .mx-empty { font: italic 11px var(--font-sans); fill: var(--muted-foreground); }
+  .mx-node { cursor: pointer; outline: none; }
+  /* No outline, except on hover and around the focused (central) variable */
+  .mx-node > rect { stroke: transparent; stroke-width: 1.25; filter: drop-shadow(0 1px 2px rgb(2 48 71 / 0.18)); }
+  .mx-node.time > rect { fill: var(--color-time); }
+  .mx-node.scalar > rect { fill: var(--color-single); }
+  .mx-node.data > rect { fill: var(--color-data); }
+  .mx-node.root > rect, .mx-node:hover > rect, .mx-node:focus-visible > rect { stroke: black; }
+  /* The box whose code is on show is lifted by a deeper shadow */
+  .mx-node.selected > rect { filter: drop-shadow(0 4px 6px rgb(2 48 71 / 0.4)); }
+  .mx-node > text.name { font: 600 12px var(--font-mono); fill: var(--color-navy); }
+  .mx-node > text.value { font: 11px var(--font-sans); fill: var(--color-navy); }
+  .mx-handle circle { fill: white; stroke: #9ca3af; }
+  .mx-handle:hover circle { stroke: black; }
+  .mx-handle text { font: 600 11px var(--font-sans); fill: var(--foreground); }
+}
+
+/* Documentation: HTML written by docutils, which carries no styles of its own */
+.mx-root .mx-doc {
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.mx-doc :is(p, ul, ol, dl, pre, blockquote, table, aside, h5, h6, div.math) { margin: 0 0 0.65em; }
+.mx-doc > :last-child, .mx-doc :is(li, dd, aside) > :last-child { margin-bottom: 0; }
+.mx-doc ul { list-style: disc; padding-left: 1.4em; }
+.mx-doc ol { list-style: decimal; padding-left: 1.6em; }
+.mx-doc ul.simple p, .mx-doc ol.simple p { margin: 0; }
+.mx-doc blockquote { padding-left: 0.9em; }
+.mx-doc dt { font-weight: 600; }
+.mx-doc dd { margin: 0.15em 0 0.5em 1.25em; }
+.mx-doc :is(h5, h6, p.rubric, .admonition-title) { font-size: 13px; font-weight: 700; }
+.mx-doc p.rubric { margin-top: 1em; }
+.mx-doc :is(code, tt, .literal, cite, pre) { font-family: var(--font-mono); font-size: 12px; font-style: normal; }
+.mx-doc .literal { border-radius: 4px; background: var(--muted); padding: 0.05em 0.25em; }
+.mx-doc pre { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--muted); padding: 0.6em 0.75em; }
+.mx-doc a { color: var(--color-ocean); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.mx-doc a:hover { color: var(--color-navy); }
+.mx-doc .admonition { margin-left: 0; margin-right: 0; border-left: 3px solid var(--color-time); padding-left: 0.75em; }
+.mx-doc .admonition-title { margin-bottom: 0.25em; }
+.mx-doc math[display="block"] { overflow: auto hidden; padding: 0.35em 0; }
+.mx-doc table { border-collapse: collapse; }
+.mx-doc :is(th, td) { border: 1px solid var(--border); padding: 0.2em 0.5em; text-align: left; vertical-align: top; }
