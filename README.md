@@ -32,9 +32,11 @@ uv add git+https://github.com/sen-kaustav/modelx_dependency_viewer
 ```python
 from modelx_dependency_viewer import DependencyViewer
 
-viewer = DependencyViewer("path/to/saved/model", formula="net_cf")
+model_path = "path/to/model"
+viewer = mo.ui.anywidget(DependencyViewer(str(model_path), formula="liability_cf"))
 viewer
 ```
+You can also see it in action here directly in your browser: [![Open in molab](https://molab.marimo.io/molab-shield.svg)](https://molab.marimo.io/notebooks/nb_rFbqiVHvwjNFGcJoEvCqcg)
 
 > [!NOTE]
 > This project is an independent work and is not affiliated with, endorsed by, or maintained by the [modelx](https://modelx.io) or [lifelib](https://lifelib.io) projects.
