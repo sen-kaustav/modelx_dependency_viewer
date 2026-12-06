@@ -17,14 +17,14 @@ use.
 With pip:
 
 ```bash
-pip install git+https://github.com/sen-kaustav/modelx-dependency-viewer
+pip install git+https://github.com/sen-kaustav/modelx_dependency_viewer
 ```
 
 With [uv](https://docs.astral.sh/uv/), add it to your project's dependencies
 (this updates `pyproject.toml` and the lockfile):
 
 ```bash
-uv add git+https://github.com/sen-kaustav/modelx-dependency-viewer
+uv add git+https://github.com/sen-kaustav/modelx_dependency_viewer
 ```
 
 ## Usage
